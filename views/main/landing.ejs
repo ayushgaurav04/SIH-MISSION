@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGuard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Eklavya</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="/landing/contact">Contact</a></li>
+                <li><a href=""><i class="fa-slab fa-regular fa-circle-user"></i></a></li>
+            </ul>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">User</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <!-- <div class="theme-toggle">
+    <button class="theme-toggle-btn" onclick="toggleTheme()">🌙</button>
+</div> -->
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Catch Students Before They Fall</h1>
+                    <p>Transform scattered data into early warning signals. Identify at-risk students through intelligent data fusion and timely alerts.</p>
+                    <div class="cta-buttons">
+                        <a href="#demo" class="btn btn-primary">See Demo</a>
+                        <a href="#features" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="dashboard-preview">
+                        <h3 style="margin-bottom: 20px; text-align: center;">Risk Dashboard</h3>
+                        <div class="risk-indicators">
+                            <div class="indicator high-risk">
+                                <div style="font-size: 2rem; font-weight: bold;">⚠️</div>
+                                <div>High Risk: 12</div>
+                            </div>
+                            <div class="indicator medium-risk">
+                                <div style="font-size: 2rem; font-weight: bold;">⚡</div>
+                                <div>Medium: 28</div>
+                            </div>
+                            <div class="indicator low-risk">
+                                <div style="font-size: 2rem; font-weight: bold;">✅</div>
+                                <div>Low Risk: 145</div>
+                            </div>
+                            <div class="indicator" style="background: rgba(255,255,255,0.2);">
+                                <div style="font-size: 2rem; font-weight: bold;">📊</div>
+                                <div>Total: 185</div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                            <strong>Real-time Monitoring Active</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem">
+        <div class="container">
+            <div class="problem-content">
+                <div class="animate-on-scroll">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 30px;">The Hidden Crisis</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 20px;">By the time term-end marks reveal failure, many struggling students have disengaged beyond recovery.</p>
+                    <p style="font-size: 1.1rem; opacity: 0.9;">Data scattered across multiple spreadsheets creates blind spots. Attendance in one file, test scores in another, fee payments in a third. No single view exists to signal when a learner is slipping across multiple areas simultaneously.</p>
+                </div>
+                <div class="stats-grid animate-on-scroll">
+                    <div class="stat-card">
+                        <div class="stat-number">40%</div>
+                        <div>Students drop out without early warning</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div>Separate data sources to monitor</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">85%</div>
+                        <div>Intervention success when caught early</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div>Budget needed for implementation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Smart Features for Early Detection</h2>
+                <p style="font-size: 1.2rem; color: #666;">Empowering educators with data-driven insights</p>
+            </div>
+            <div class="features-grid">
+           <a href="/landing/dataintegration" style="text-decoration: none;">
+                 <div class="feature-card animate-on-scroll" style="text-decoration: none; color: white; outline: none; ">
+                    <div class="feature-icon">📊</div>
+                    <h3>Data Integration</h3>
+                    <p style="text-decoration: none; ">Automatically merge attendance, test scores, and fee payment data from existing spreadsheets into one unified dashboard.</p>
+                </div>
+           </a>
+              <a href="/landing/risk" style="text-decoration: none;">
+                  <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🚨</div>
+                    <h3>Risk Alerts</h3>
+                    <p>Clear color-coded risk indicators with customizable thresholds. Get notified before students reach the point of no return.</p>
+                </div>
+              </a>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📱</div>
+                    <h3>Instant Notifications</h3>
+                    <p>Automated alerts to mentors and guardians on a predictable schedule. Stay informed without constant monitoring.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Easy Configuration</h3>
+                    <p>Simple setup requiring minimal training. Configure risk thresholds and notification schedules with just a few clicks.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Predictive Analytics</h3>
+                    <p>Machine learning algorithms identify patterns in student behavior to predict risk before it becomes critical.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">💡</div>
+                    <h3>Actionable Insights</h3>
+                    <p>Clear visualizations and recommendations that empower educators to make informed intervention decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" class="solution">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>How It Works</h2>
+                <p style="font-size: 1.2rem; color: #666;">Simple integration, powerful results</p>
+            </div>
+            <div class="solution-steps">
+                <div class="step animate-on-scroll">
+                    <div class="step-number">1</div>
+                    <h3>Upload Data</h3>
+                    <p>Import your existing spreadsheets - attendance, grades, and payment records.</p>
+                </div>
+                <div class="step animate-on-scroll">
+                    <div class="step-number">2</div>
+                    <h3>Set Thresholds</h3>
+                    <p>Configure risk parameters based on your institution's standards and requirements.</p>
+                </div>
+                <div class="step animate-on-scroll">
+                    <div class="step-number">3</div>
+                    <h3>Monitor & Alert</h3>
+                    <p>Real-time monitoring with automatic notifications to relevant stakeholders.</p>
+                </div>
+                <div class="step animate-on-scroll">
+                    <div class="step-number">4</div>
+                    <h3>Take Action</h3>
+                    <p>Receive detailed insights and recommendations for timely intervention.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container animate-on-scroll">
+            <h2>Ready to Transform Student Success?</h2>
+            <p>Join institutions already using EduGuard to identify and support at-risk students early.</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="#demo" class="btn" style="background: white; color: #ff6b6b;">Get Started Free</a>
+                <a href="#contact" class="btn btn-secondary">Schedule Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 EduGuard - Student Risk Detection System. Built for SIH Hackathon.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-modal">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <h2>Welcome to Eklavya</h2>
+                <p>Sign in to access your dashboard</p>
+            </div>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password" style="margin-right: 30px;">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+            <div class="modal-footer">
+                <a href="#" onclick="skipLogin()">Skip for now</a> | 
+                <a href="#">Forgot Password?</a>
+            </div>
+        </div>
+    </div>
+</body>
+    <script src="script.js"></script>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Alerts - EduGuard</title>
+<link rel="stylesheet" href="/riskstyle.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+        <nav class="container">
+            <div class="logo">EduGuard</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="/landing/contact">Contact</a></li>
+                <li><a href=""><i class="fa-slab fa-regular fa-circle-user"></i></a></li>
+            </ul>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">User</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <!-- <div class="theme-toggle">
+    <button class="theme-toggle-btn" onclick="toggleTheme()">🌙</button>
+</div> -->
+        </nav>
+    </header>
+    <div class="main-content">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="header-title">
+                    <h1>Real-Time Risk Monitoring</h1>
+                    <div class="sync-info">
+                        <div class="sync-indicator"></div>
+                        <span>Live Monitoring Active</span>
+                        <span id="lastUpdate">Last updated: Just now</span>
+                    </div>
+                </div>
+
+                <!-- Statistics Overview -->
+                <div class="stats-overview">
+                    <div class="stat-card critical">
+                        <div class="stat-number" id="criticalCount">15</div>
+                        <div class="stat-label">Critical Risk</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-number" id="warningCount">42</div>
+                        <div class="stat-label">Warning Level</div>
+                    </div>
+                    <div class="stat-card safe">
+                        <div class="stat-number" id="safeCount">128</div>
+                        <div class="stat-label">Low Risk</div>
+                    </div>
+                    <div class="stat-card total">
+                        <div class="stat-number" id="totalCount">185</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label>Risk Level</label>
+                        <select id="riskFilter">
+                            <option value="all">All Levels</option>
+                            <option value="critical">Critical</option>
+                            <option value="warning">Warning</option>
+                            <option value="safe">Safe</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Class</label>
+                        <select id="classFilter">
+                            <option value="all">All Classes</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="attendance">Attendance Issues</option>
+                            <option value="academic">Academic Performance</option>
+                            <option value="financial">Financial Hardship</option>
+                            <option value="behavioral">Behavioral Concerns</option>
+                        </select>
+                    </div>
+                    <div class="filter-group search-box">
+                        <label>Search Student</label>
+                        <input type="text" id="searchInput" placeholder="Search by name or ID...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts Container -->
+            <div class="alerts-container">
+                <div class="alerts-header">
+                    <h2>Student Risk Profiles</h2>
+                    <div class="view-toggle">
+                        <button class="view-btn active" onclick="setView('list')">📋 List</button>
+                        <button class="view-btn" onclick="setView('grid')">📊 Grid</button>
+                    </div>
+                </div>
+
+                <div class="students-grid" id="studentsContainer">
+                    <!-- Students will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Detail Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 class="modal-title" id="modalStudentName">Student Details</h2>
+            
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Student ID</div>
+                    <div class="detail-value" id="modalStudentId">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Class</div>
+                    <div class="detail-value" id="modalClass">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Attendance</div>
+                    <div class="detail-value" id="modalAttendance">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Academic Score</div>
+                    <div class="detail-value" id="modalAcademic">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Risk Score</div>
+                    <div class="detail-value" id="modalRiskScore">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Last Assessment</div>
+                    <div class="detail-value" id="modalLastAssessment">-</div>
+                </div>
+            </div>
+
+            <div class="intervention-section">
+                <h3 class="intervention-title">Recommended Interventions</h3>
+                <ul class="intervention-list" id="interventionList">
+                    <!-- Interventions will be added dynamically -->
+                </ul>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="action-btn primary" onclick="initiateIntervention()">Start Intervention</button>
+                <button class="action-btn secondary" onclick="scheduleConsultation()">Schedule Meeting</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>

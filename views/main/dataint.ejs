@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add the information</title>
+    <link rel="stylesheet" href="/style2.css">
+</head>
+<body>
+
+    <div class="bg-animation">
+        <div class="floating-shapes shape1"></div>
+        <div class="floating-shapes shape2"></div>
+        <div class="floating-shapes shape3"></div>
+        <div class="floating-shapes shape4"></div>
+    </div>
+
+    <header>
+       <nav class="container">
+            <div class="logo">EduGuard</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/landing">Home</a></li>
+                <li><a href="/landing#features">Features</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="/landing/contact">Contact</a></li>
+                <li><a href=""><i class="fa-slab fa-regular fa-circle-user"></i></a></li>
+            </ul>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">User</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <!-- <div class="theme-toggle">
+    <button class="theme-toggle-btn" onclick="toggleTheme()">🌙</button>
+</div> -->
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="container">
+                <h1>Data Integration Portal</h1>
+                <p>Seamlessly integrate your student data sources into EduGuard's intelligent monitoring system. Upload attendance, grades, and payment records to start identifying at-risk students.</p>
+            </div>
+        </section>
+
+        <section id="integration" class="integration-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Student Information Integration</h2>
+                    <p>Please provide student details and upload relevant data files</p>
+                </div>
+
+                <form class="integration-form" id="integrationForm">
+                    <div class="form-grid">
+                        <div>
+                            <div class="form-group">
+                                <label for="studentId">Student ID</label>
+                                <input type="text" id="studentId" name="studentId" placeholder="Enter student ID" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studentName">Full Name</label>
+                                <input type="text" id="studentName" name="studentName" placeholder="Enter student's full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="className">Class/Grade</label>
+                                <select id="className" name="className" required>
+                                    <option value="">Select Class</option>
+                                    <option value="grade-6">Grade 6</option>
+                                    <option value="grade-7">Grade 7</option>
+                                    <option value="grade-8">Grade 8</option>
+                                    <option value="grade-9">Grade 9</option>
+                                    <option value="grade-10">Grade 10</option>
+                                    <option value="grade-11">Grade 11</option>
+                                    <option value="grade-12">Grade 12</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="form-group">
+                                <label for="guardianName">Guardian Name</label>
+                                <input type="text" id="guardianName" name="guardianName" placeholder="Enter guardian's name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactNumber">Contact Number</label>
+                                <input type="tel" id="contactNumber" name="contactNumber" placeholder="Enter contact number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emailAddress">Email Address</label>
+                                <input type="email" id="emailAddress" name="emailAddress" placeholder="Enter email address" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalNotes">Additional Notes</label>
+                        <textarea id="additionalNotes" name="additionalNotes" placeholder="Any additional information about the student..." rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Data Files</label>
+                        <div class="file-upload" id="fileUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Drag & Drop Files Here</h4>
+                            <p>or <strong>click to browse</strong></p>
+                            <p style="font-size: 0.9rem; opacity: 0.7;">Supported: Excel, CSV files (Max 10MB)</p>
+                            <input type="file" id="dataFiles" name="dataFiles" multiple accept=".xlsx,.xls,.csv" style="display: none;">
+                        </div>
+                        <div id="fileList"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span id="btnText">Integrate Student Data</span>
+                        <span id="btnLoading" style="display: none;"><span class="loading"></span> Processing...</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mood Selection Modal -->
+    <div class="mood-modal" id="moodModal">
+        <div class="mood-content">
+            <h3>How are you feeling today?</h3>
+            <p style="margin-bottom: 30px; color: #ccc;">Help us understand your current mood to provide better support</p>
+            
+            <div class="mood-options">
+                <div class="mood-option" data-mood="happy">
+                    <span class="mood-emoji">😊</span>
+                    <div class="mood-label">Happy</div>
+                    <div class="mood-description">Feeling great and positive</div>
+                </div>
+                <div class="mood-option" data-mood="excited">
+                    <span class="mood-emoji">🤗</span>
+                    <div class="mood-label">Excited</div>
+                    <div class="mood-description">Energetic and enthusiastic</div>
+                </div>
+                <div class="mood-option" data-mood="neutral">
+                    <span class="mood-emoji">😐</span>
+                    <div class="mood-label">Neutral</div>
+                    <div class="mood-description">Feeling okay, nothing special</div>
+                </div>
+                <div class="mood-option" data-mood="low">
+                    <span class="mood-emoji">😔</span>
+                    <div class="mood-label">Feeling Low</div>
+                    <div class="mood-description">A bit down or unmotivated</div>
+                </div>
+            </div>
+
+            <button class="mood-submit" id="moodSubmit" disabled>Submit Mood</button>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 15px;"></i>
+        <h3>Integration Successful!</h3>
+        <p>Student data has been successfully integrated into EduGuard system.</p>
+    </div>
+</body>
+<script src="/script3.js"></script>
+</html>
