@@ -813,3 +813,15 @@ textarea:focus {
         opacity: 0.3;
     }
 }
+/* Footer */
+footer {
+    background: #2c3e50;
+    color: white;
+    padding: 50px 50px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 1rem;
+    opacity: 0.8;
+}
